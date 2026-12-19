@@ -154,6 +154,12 @@ app:
   endpoint: ""        # e.g., https://auth.example.com
   adminEndpoint: ""   # e.g., https://admin-auth.example.com
   trustProxyHeader: 1
+  # Fixed-code test account (AtomiCloud Logto fork, fork/README.md): sign-in codes for this ONE
+  # address are always 123456 and never emailed. Needs BOTH values; the address must be on `domain`
+  # and its Logto user must have customData.testAccount=true. Empty = off (the default).
+  testAccount:
+    email: ""
+    domain: ""
 
 secrets:
   create: false

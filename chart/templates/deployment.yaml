@@ -40,6 +40,17 @@ spec:
             - name: admin
               containerPort: {{ .Values.service.containerPorts.admin }}
               protocol: TCP
+          {{- /* AtomiCloud Logto fork: fixed-code test account (sign-in code 123456 for ONE flagged user).
+            Pod env, not the ConfigMap, so turning it on or off rolls the pod. Only when both are set. */}}
+          {{- with .Values.app.testAccount }}
+          {{- if and .email .domain }}
+          env:
+            - name: TEST_ACCOUNT_EMAIL
+              value: {{ .email | quote }}
+            - name: TEST_ACCOUNT_DOMAIN
+              value: {{ .domain | quote }}
+          {{- end }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ include "aldehyde-lithium.fullname" . }}-app
