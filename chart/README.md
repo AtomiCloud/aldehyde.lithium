@@ -25,6 +25,8 @@ Helm Chart to deploy Logto as Auth System
 | affinity | object | `{}` |  |
 | app.adminEndpoint | string | `""` |  |
 | app.endpoint | string | `""` |  |
+| app.testAccount.domain | string | `""` |  |
+| app.testAccount.email | string | `""` |  |
 | app.trustProxyHeader | int | `1` |  |
 | autoscaling.enabled | bool | `false` |  |
 | autoscaling.maxReplicas | int | `100` |  |
