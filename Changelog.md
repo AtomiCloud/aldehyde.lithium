@@ -1,3 +1,10 @@
+## [1.5.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.4.0...v1.5.0) (2026-12-19)
+
+
+### ✨ Features ✨
+
+* separate migration target from image tag ([#8](https://github.com/AtomiCloud/aldehyde.lithium/issues/8)) ([a859b35](https://github.com/AtomiCloud/aldehyde.lithium/commit/a859b356b325f660b218ae124d8a68324b5cfba7))
+
 ## [1.4.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.3.0...v1.4.0) (2026-11-18)
 
 
