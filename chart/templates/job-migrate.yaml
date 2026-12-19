@@ -1,10 +1,11 @@
 {{- if .Values.migrations.enabled }}
 {{- /* `alt deploy <target>` runs alterations up to <target>. A suffixed tag such as
   1.46.0-abc sorts below 1.46.0 in semver, so that version's own alterations would be
-  skipped and core would then refuse to start. Allow bare X.Y.Z only. */}}
-{{- $target := toString .Values.image.tag }}
+  skipped and core would then refuse to start. Allow bare X.Y.Z targets only,
+  independently of the image tag used to select a fork build. */}}
+{{- $target := toString (.Values.image.alterationTarget | default .Values.image.tag) }}
 {{- if not (regexMatch "^[0-9]+\\.[0-9]+\\.[0-9]+$" $target) }}
-{{- fail (printf "image.tag %q must be a bare Logto version (X.Y.Z): the migrate Job uses it as the alteration target" $target) }}
+{{- fail (printf "image.alterationTarget (default: image.tag) %q must be a bare Logto version (X.Y.Z): the migrate Job uses it as the alteration target" $target) }}
 {{- end }}
 apiVersion: batch/v1
 kind: Job
@@ -36,7 +37,7 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command: ["sh", "-lc"]
-          args: ["npm run cli db alt deploy {{.Values.image.tag }}"]
+          args: ["npm run cli db alt deploy {{ $target }}"]
           envFrom:
             - configMapRef:
                 name: {{ include "aldehyde-lithium.fullname" . }}-app

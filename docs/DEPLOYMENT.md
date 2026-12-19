@@ -48,6 +48,25 @@ Notes:
 - If you don’t use S3, keep `s3.config` but omit S3 secrets.
 - Service ports (values.yaml): app `http` (3001), admin (3002).
 
+### Commit-specific fork images
+
+Select the build with `image.tag` and its upstream database version with
+`image.alterationTarget`:
+
+```yaml
+image:
+  repository: ghcr.io/atomicloud/aldehyde.logto
+  tag: sha-<full-commit-sha>
+  alterationTarget: '1.46.0'
+```
+
+The migration Job uses that same image and runs `npm run cli db alt deploy 1.46.0`.
+The target must be a bare `X.Y.Z`; suffixes can skip that version's own alterations.
+Leaving `alterationTarget` empty preserves the existing behavior of using
+`image.tag`. A suffixed or SHA image tag therefore requires an explicit target
+when migrations are enabled. Set the target to the upstream version of the build
+you selected; this value does not select the image or change its pull policy.
+
 ## 2) Create the single Secret (required)
 
 Recommended: create it yourself (so CI/CD doesn’t see creds). The chart defaults `REDIS_URL` to `redis://<release>-maincache:6379` when omitted.

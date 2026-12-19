@@ -60,6 +60,9 @@ image:
   repository: ghcr.io/atomicloud/aldehyde.logto
   pullPolicy: IfNotPresent
   tag: 1.46.0
+  # -- Bare Logto version (X.Y.Z) for database alterations; empty uses image.tag.
+  # Set explicitly when image.tag is a commit-specific fork build (e.g. sha-<commit>).
+  alterationTarget: ''
 
 imagePullSecrets: [ ]
 nameOverride: ''

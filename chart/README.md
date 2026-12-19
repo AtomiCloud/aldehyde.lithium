@@ -49,6 +49,7 @@ Helm Chart to deploy Logto as Auth System
 | bromine.storeName | string | `"lithium"` | Store name to create |
 | bromine.target | string | `"lithium"` |  |
 | fullnameOverride | string | `""` |  |
+| image.alterationTarget | string | `""` | Bare Logto version (X.Y.Z) for database alterations; empty uses image.tag. Set explicitly when image.tag is a commit-specific fork build (e.g. sha-<commit>). |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.repository | string | `"ghcr.io/atomicloud/aldehyde.logto"` |  |
 | image.tag | string | `"1.46.0"` |  |
