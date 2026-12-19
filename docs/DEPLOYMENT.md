@@ -74,7 +74,9 @@ unchanged. The legacy `ghcr.io/atomicloud/aldehyde.logto:1.46.0` image with targ
 `1.46.0` keeps its existing Job names and default manifests for the current source
 chart (`0.1.3`) and published chart (`1.4.0`). New chart versions get new names
 because chart-version pod annotations also change the immutable template. The hash suffix is
-preserved for long release names. Helm removes obsolete Jobs on upgrade; enable
+preserved for long release names, with the full release name and untruncated
+fullname included in the hash to distinguish releases that share a long prefix.
+Helm removes obsolete Jobs on upgrade; enable
 Argo CD pruning to remove Jobs from previous image/target combinations.
 
 Previously these Jobs had fixed names and no hooks or replacement policy; the

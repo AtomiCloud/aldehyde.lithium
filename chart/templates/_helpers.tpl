@@ -26,7 +26,7 @@ of the pod annotations. Preserve the hash when truncating long release names.
 {{- if and $legacyChart (eq $image "ghcr.io/atomicloud/aldehyde.logto:1.46.0") (eq $target "1.46.0") -}}
 {{- include "aldehyde-lithium.fullname-with-suffix" . -}}
 {{- else -}}
-{{- $hash := dict "image" $image "target" $target "chartVersion" $root.Chart.Version | toJson | sha256sum | trunc 12 -}}
+{{- $hash := dict "image" $image "target" $target "chartVersion" $root.Chart.Version "release" $root.Release.Name "fullname" (include "aldehyde-lithium.fullname-untruncated" $root) | toJson | sha256sum | trunc 12 -}}
 {{- $suffix := printf "%s-%s" .arg $hash -}}
 {{- $maxBase := int (sub 62 (len $suffix)) -}}
 {{- printf "%s-%s" (include "aldehyde-lithium.fullname" $root | trunc $maxBase | trimSuffix "-") $suffix -}}
@@ -34,22 +34,27 @@ of the pod annotations. Preserve the hash when truncating long release names.
 {{- end -}}
 
 {{/*
-Create a default fully qualified app name.
-We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
-If release name contains chart name it will be used as a full name.
+The full release identity, before the Kubernetes name length limit is applied.
 */}}
-{{- define "aldehyde-lithium.fullname" -}}
+{{- define "aldehyde-lithium.fullname-untruncated" -}}
 {{- if .Values.fullnameOverride }}
-{{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
+{{- .Values.fullnameOverride }}
 {{- else }}
 {{- $name := default .Chart.Name .Values.nameOverride }}
 {{- if contains $name .Release.Name }}
-{{- .Release.Name | trunc 63 | trimSuffix "-" }}
+{{- .Release.Name }}
 {{- else }}
-{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" }}
+{{- printf "%s-%s" .Release.Name $name }}
 {{- end }}
 {{- end }}
 {{- end }}
+
+{{/*
+Create a default fully qualified app name within the Kubernetes DNS name limit.
+*/}}
+{{- define "aldehyde-lithium.fullname" -}}
+{{- include "aldehyde-lithium.fullname-untruncated" . | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
 
 {{/*
 Create chart name and version as used by the chart label.
