@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ include "aldehyde-lithium.fullname-with-suffix" (dict "root" . "arg" "setup") }}
+  name: {{ include "aldehyde-lithium.jobname" (dict "root" . "arg" "setup") }}
   labels:
     {{- include "aldehyde-lithium.labels" . | nindent 4 }}
     atomi.cloud/module: 'setup'
