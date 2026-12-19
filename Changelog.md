@@ -1,3 +1,10 @@
+## [1.6.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.5.0...v1.6.0) (2026-12-19)
+
+
+### ✨ Features ✨
+
+* optional fixed-code test account env for the Logto fork ([#7](https://github.com/AtomiCloud/aldehyde.lithium/issues/7)) ([3ed3379](https://github.com/AtomiCloud/aldehyde.lithium/commit/3ed3379adf8ff403b7ec1f2a51b3fd787325ce31))
+
 ## [1.5.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.4.0...v1.5.0) (2026-12-19)
 
 
