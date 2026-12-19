@@ -67,11 +67,13 @@ Leaving `alterationTarget` empty preserves the existing behavior of using
 when migrations are enabled. Set the target to the upstream version of the build
 you selected; this value does not select the image or change its pull policy.
 
-Setup and migration Jobs use names derived from the image reference and alteration
-target, so switching either input creates new Jobs rather than attempting to
+Setup and migration Jobs use names derived from the image reference, alteration
+target, and chart version, so switching these inputs creates new Jobs rather than attempting to
 change an existing Job's immutable pod template. Their wave 4/5 ordering is
 unchanged. The legacy `ghcr.io/atomicloud/aldehyde.logto:1.46.0` image with target
-`1.46.0` keeps its existing Job names and default manifests. The hash suffix is
+`1.46.0` keeps its existing Job names and default manifests for the current source
+chart (`0.1.3`) and published chart (`1.4.0`). New chart versions get new names
+because chart-version pod annotations also change the immutable template. The hash suffix is
 preserved for long release names. Helm removes obsolete Jobs on upgrade; enable
 Argo CD pruning to remove Jobs from previous image/target combinations.
 

@@ -14,18 +14,19 @@ allows triming of names
 {{- end -}}
 
 {{/*
-Jobs have immutable pod templates. Preserve the deployed 1.46.0 names, but use
-input-specific names for other image/alteration combinations. Keep the hash when
-truncating long release names so changing an image always creates a new Job.
+Jobs have immutable pod templates. Preserve the current source/deployed chart's
+1.46.0 names; other inputs or chart versions get new names. Chart version is part
+of the pod annotations. Preserve the hash when truncating long release names.
 */}}
 {{- define "aldehyde-lithium.jobname" -}}
 {{- $root := .root -}}
 {{- $image := printf "%s:%s" $root.Values.image.repository (toString ($root.Values.image.tag | default $root.Chart.AppVersion)) -}}
 {{- $target := toString ($root.Values.image.alterationTarget | default $root.Values.image.tag) -}}
-{{- if and (eq $image "ghcr.io/atomicloud/aldehyde.logto:1.46.0") (eq $target "1.46.0") -}}
+{{- $legacyChart := has $root.Chart.Version (list "0.1.3" "1.4.0") -}}
+{{- if and $legacyChart (eq $image "ghcr.io/atomicloud/aldehyde.logto:1.46.0") (eq $target "1.46.0") -}}
 {{- include "aldehyde-lithium.fullname-with-suffix" . -}}
 {{- else -}}
-{{- $hash := dict "image" $image "target" $target | toJson | sha256sum | trunc 12 -}}
+{{- $hash := dict "image" $image "target" $target "chartVersion" $root.Chart.Version | toJson | sha256sum | trunc 12 -}}
 {{- $suffix := printf "%s-%s" .arg $hash -}}
 {{- $maxBase := int (sub 62 (len $suffix)) -}}
 {{- printf "%s-%s" (include "aldehyde-lithium.fullname" $root | trunc $maxBase | trimSuffix "-") $suffix -}}
