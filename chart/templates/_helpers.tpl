@@ -14,6 +14,25 @@ allows triming of names
 {{- end -}}
 
 {{/*
+Jobs have immutable pod templates. Preserve the deployed 1.46.0 names, but use
+input-specific names for other image/alteration combinations. Keep the hash when
+truncating long release names so changing an image always creates a new Job.
+*/}}
+{{- define "aldehyde-lithium.jobname" -}}
+{{- $root := .root -}}
+{{- $image := printf "%s:%s" $root.Values.image.repository (toString ($root.Values.image.tag | default $root.Chart.AppVersion)) -}}
+{{- $target := toString ($root.Values.image.alterationTarget | default $root.Values.image.tag) -}}
+{{- if and (eq $image "ghcr.io/atomicloud/aldehyde.logto:1.46.0") (eq $target "1.46.0") -}}
+{{- include "aldehyde-lithium.fullname-with-suffix" . -}}
+{{- else -}}
+{{- $hash := dict "image" $image "target" $target | toJson | sha256sum | trunc 12 -}}
+{{- $suffix := printf "%s-%s" .arg $hash -}}
+{{- $maxBase := int (sub 62 (len $suffix)) -}}
+{{- printf "%s-%s" (include "aldehyde-lithium.fullname" $root | trunc $maxBase | trimSuffix "-") $suffix -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 If release name contains chart name it will be used as a full name.

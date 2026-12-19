@@ -55,8 +55,8 @@ bromine:
 # This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
 image:
   # AtomiCloud fork of Logto OSS (github.com/AtomiCloud/aldehyde.logto): upstream + boot-seed
-  # + page-only "Powered by Logto" removal. The migrate Job uses this tag as the alteration
-  # target, so it MUST be a bare upstream version (X.Y.Z), never sha-<commit>.
+  # + page-only "Powered by Logto" removal. For commit-specific image tags, set the
+  # bare upstream version separately in alterationTarget below.
   repository: ghcr.io/atomicloud/aldehyde.logto
   pullPolicy: IfNotPresent
   tag: 1.46.0

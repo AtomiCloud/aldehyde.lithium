@@ -67,6 +67,18 @@ Leaving `alterationTarget` empty preserves the existing behavior of using
 when migrations are enabled. Set the target to the upstream version of the build
 you selected; this value does not select the image or change its pull policy.
 
+Setup and migration Jobs use names derived from the image reference and alteration
+target, so switching either input creates new Jobs rather than attempting to
+change an existing Job's immutable pod template. Their wave 4/5 ordering is
+unchanged. The legacy `ghcr.io/atomicloud/aldehyde.logto:1.46.0` image with target
+`1.46.0` keeps its existing Job names and default manifests. The hash suffix is
+preserved for long release names. Helm removes obsolete Jobs on upgrade; enable
+Argo CD pruning to remove Jobs from previous image/target combinations.
+
+Previously these Jobs had fixed names and no hooks or replacement policy; the
+1.38-to-1.46 upgrade required deleting existing Jobs manually (see
+[the upgrade procedure](https://github.com/AtomiCloud/aldehyde.lithium/pull/6)).
+
 ## 2) Create the single Secret (required)
 
 Recommended: create it yourself (so CI/CD doesn’t see creds). The chart defaults `REDIS_URL` to `redis://<release>-maincache:6379` when omitted.
