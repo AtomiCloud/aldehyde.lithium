@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.6.0...v1.6.1) (2026-12-20)
+
+
+### 🐛 Bug Fixes 🐛
+
+* turn the bundled maindb Postgres off by default ([d693ba9](https://github.com/AtomiCloud/aldehyde.lithium/commit/d693ba9213a06e3cc9ccfd075dd2048d0edcd852))
+
 ## [1.6.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.5.0...v1.6.0) (2026-12-19)
 
 
