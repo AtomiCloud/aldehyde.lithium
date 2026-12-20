@@ -176,6 +176,8 @@ secrets:
 # Single toggle: maindb.enable (unset/false by default, so production deploys no
 # DB and uses the external DB_URL above). Enable for transient/local (lapras).
 maindb:
+  # -- Deploy the bundled Postgres. Off by default; Helm treats a missing condition as on.
+  enable: false
   image:
     repository: bitnamilegacy/postgresql
   primary:
