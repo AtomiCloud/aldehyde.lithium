@@ -82,6 +82,7 @@ Helm Chart to deploy Logto as Auth System
 | maindb.auth.database | string | `"logto"` |  |
 | maindb.auth.password | string | `"supersecret"` |  |
 | maindb.auth.username | string | `"logto"` |  |
+| maindb.enable | bool | `false` | Deploy the bundled Postgres. Off by default; Helm treats a missing condition as on. |
 | maindb.image.repository | string | `"bitnamilegacy/postgresql"` |  |
 | maindb.primary.persistence.enabled | bool | `false` |  |
 | maindb.resources.limits.cpu | string | `"1"` |  |
