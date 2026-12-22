@@ -26,6 +26,7 @@ Helm Chart to deploy Logto as Auth System
 | app.adminEndpoint | string | `""` |  |
 | app.endpoint | string | `""` |  |
 | app.experienceBrand | string | `""` |  |
+| app.experienceLoaders | object | `{}` |  |
 | app.testAccount.domain | string | `""` |  |
 | app.testAccount.email | string | `""` |  |
 | app.trustProxyHeader | int | `1` |  |
