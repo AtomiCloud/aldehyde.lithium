@@ -1,3 +1,10 @@
+## [1.7.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.6.1...v1.7.0) (2026-12-22)
+
+
+### ✨ Features ✨
+
+* choose the Logto fork's loader look per product ([ff8c488](https://github.com/AtomiCloud/aldehyde.lithium/commit/ff8c488869ffdedc29693853f52bd70569d559d6))
+
 ## [1.6.1](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.6.0...v1.6.1) (2026-12-20)
 
 
