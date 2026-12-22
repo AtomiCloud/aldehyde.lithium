@@ -160,6 +160,9 @@ app:
   testAccount:
     email: ""
     domain: ""
+  # Which product's loader and busy buttons the sign-in and account pages use (AtomiCloud Logto
+  # fork, fork/README.md), e.g. "snatcherseal". Empty = plain upstream Logto (the default).
+  experienceBrand: ""
 
 secrets:
   create: false

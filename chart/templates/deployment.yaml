@@ -40,16 +40,22 @@ spec:
             - name: admin
               containerPort: {{ .Values.service.containerPorts.admin }}
               protocol: TCP
-          {{- /* AtomiCloud Logto fork: fixed-code test account (sign-in code 123456 for ONE flagged user).
-            Pod env, not the ConfigMap, so turning it on or off rolls the pod. Only when both are set. */}}
-          {{- with .Values.app.testAccount }}
-          {{- if and .email .domain }}
+          {{- /* AtomiCloud Logto fork settings. Pod env, not the ConfigMap, so a change rolls the pod. */}}
+          {{- $testAccount := .Values.app.testAccount | default dict }}
+          {{- $hasTestAccount := and $testAccount.email $testAccount.domain }}
+          {{- if or $hasTestAccount .Values.app.experienceBrand }}
           env:
+            {{- /* Fixed-code test account (sign-in code 123456 for ONE flagged user). Only when both are set. */}}
+            {{- if $hasTestAccount }}
             - name: TEST_ACCOUNT_EMAIL
-              value: {{ .email | quote }}
+              value: {{ $testAccount.email | quote }}
             - name: TEST_ACCOUNT_DOMAIN
-              value: {{ .domain | quote }}
-          {{- end }}
+              value: {{ $testAccount.domain | quote }}
+            {{- end }}
+            {{- with .Values.app.experienceBrand }}
+            - name: ATOMI_EXPERIENCE_BRAND
+              value: {{ . | quote }}
+            {{- end }}
           {{- end }}
           envFrom:
             - configMapRef:
