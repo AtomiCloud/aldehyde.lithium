@@ -161,8 +161,19 @@ app:
     email: ""
     domain: ""
   # Which product's loader and busy buttons the sign-in and account pages use (AtomiCloud Logto
-  # fork, fork/README.md), e.g. "snatcherseal". Empty = plain upstream Logto (the default).
+  # fork, fork/README.md): "snatcherseal" or "lazytax". Empty = plain upstream Logto (the default).
   experienceBrand: ""
+  # Loader animation and size per place, on top of the brand's preset (works with no brand too).
+  # Types: page, section, button. animation: upstream | seal | wisp | butterfly. size: whole pixels,
+  # 12 to 240. Invalid pieces are ignored with one warning in the pod log. Empty = the preset.
+  # e.g. {page: {size: 120}, button: {animation: seal, size: 20}}
+  experienceLoaders: {}
+  # The look per Logto application id, for one Logto serving many apps (the sign-in page only; the
+  # account page uses the defaults above). Each app takes a brand and/or loaders, same keys as above.
+  # An app with a brand stands alone; an app with only loaders keeps the defaults above, with its own
+  # on top. Unmapped or missing app id = the defaults. Bad values: one warning, never breaks sign-in.
+  # e.g. {"<application id>": {brand: lazytax, loaders: {page: {size: 120}}}}
+  experienceApps: {}
 
 secrets:
   create: false

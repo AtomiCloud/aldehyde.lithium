@@ -43,7 +43,7 @@ spec:
           {{- /* AtomiCloud Logto fork settings. Pod env, not the ConfigMap, so a change rolls the pod. */}}
           {{- $testAccount := .Values.app.testAccount | default dict }}
           {{- $hasTestAccount := and $testAccount.email $testAccount.domain }}
-          {{- if or $hasTestAccount .Values.app.experienceBrand }}
+          {{- if or $hasTestAccount .Values.app.experienceBrand .Values.app.experienceLoaders .Values.app.experienceApps }}
           env:
             {{- /* Fixed-code test account (sign-in code 123456 for ONE flagged user). Only when both are set. */}}
             {{- if $hasTestAccount }}
@@ -55,6 +55,16 @@ spec:
             {{- with .Values.app.experienceBrand }}
             - name: ATOMI_EXPERIENCE_BRAND
               value: {{ . | quote }}
+            {{- end }}
+            {{- /* Loader animation and size per type, as JSON. Only when the map is not empty. */}}
+            {{- with .Values.app.experienceLoaders }}
+            - name: ATOMI_EXPERIENCE_LOADERS
+              value: {{ . | toJson | quote }}
+            {{- end }}
+            {{- /* The look per Logto application id (one Logto, many apps), as JSON. Only when the map is not empty. */}}
+            {{- with .Values.app.experienceApps }}
+            - name: ATOMI_EXPERIENCE_APPS
+              value: {{ . | toJson | quote }}
             {{- end }}
           {{- end }}
           envFrom:
