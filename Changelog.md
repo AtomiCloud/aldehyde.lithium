@@ -1,3 +1,11 @@
+## [1.8.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.7.0...v1.8.0) (2026-12-23)
+
+
+### ✨ Features ✨
+
+* set the Logto fork's loader animation and size per place ([23ee043](https://github.com/AtomiCloud/aldehyde.lithium/commit/23ee043b70103c0188c53cf66a145ccf23c08033))
+* set the Logto fork's look per Logto application ([f9c7b93](https://github.com/AtomiCloud/aldehyde.lithium/commit/f9c7b935fed4cc13bc021721c32c78ac4438fc27))
+
 ## [1.7.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.6.1...v1.7.0) (2026-12-22)
 
 
