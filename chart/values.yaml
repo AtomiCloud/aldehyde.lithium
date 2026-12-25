@@ -127,6 +127,23 @@ autoscaling:
   targetCPUUtilizationPercentage: 80
   # targetMemoryUtilizationPercentage: 80
 
+# Optional rollout and drain settings. All off by default (the render is then unchanged).
+# -- {maxSurge: 2, maxUnavailable: 0}, rendered as the Deployment's RollingUpdate strategy.
+rollingUpdate: { }
+# -- Seconds a new pod must be ready before it counts as available (0 = off).
+minReadySeconds: 0
+# -- Seconds a stopping pod stays in service doing nothing, before SIGTERM (native preStop sleep, Kubernetes 1.30+). 0 = off.
+preStopSleepSeconds: 0
+# -- Must be longer than preStopSleepSeconds plus the time to finish requests. Empty = the cluster default (30).
+terminationGracePeriodSeconds: null
+# -- Spread rules, as Kubernetes topologySpreadConstraints. A rule with no labelSelector counts this Deployment's own pods.
+# e.g. [{maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: DoNotSchedule, matchLabelKeys: [pod-template-hash]}]
+topologySpreadConstraints: [ ]
+# PodDisruptionBudget for the Deployment's pods (a drain or an upgrade of a server may not take them all).
+podDisruptionBudget:
+  enabled: false
+  maxUnavailable: 1
+
 ## No additional volumes or mounts required
 
 nodeSelector: { }
@@ -150,6 +167,8 @@ maincache:
       cpu: 250m
 
 app:
+  # -- Size of each Postgres pool of one pod (env DATABASE_POOL_SIZE). Empty = Logto's default (20 per pool).
+  databasePoolSize: null
   # Public endpoints
   endpoint: ""        # e.g., https://auth.example.com
   adminEndpoint: ""   # e.g., https://admin-auth.example.com
