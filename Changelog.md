@@ -1,3 +1,10 @@
+## [1.9.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.8.0...v1.9.0) (2026-12-25)
+
+
+### ✨ Features ✨
+
+* **chart:** optional spread, PodDisruptionBudget, drain and pool size for several pods ([#14](https://github.com/AtomiCloud/aldehyde.lithium/issues/14)) ([ddce5eb](https://github.com/AtomiCloud/aldehyde.lithium/commit/ddce5eb0043639099fb7e4cfeaca18d82197fd16))
+
 ## [1.8.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.7.0...v1.8.0) (2026-12-23)
 
 
