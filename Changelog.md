@@ -1,3 +1,10 @@
+## [1.10.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.9.0...v1.10.0) (2026-12-30)
+
+
+### ✨ Features ✨
+
+* **chart:** connect one social account on the account pages ([#15](https://github.com/AtomiCloud/aldehyde.lithium/issues/15)) ([0efea7e](https://github.com/AtomiCloud/aldehyde.lithium/commit/0efea7e77bd3fd92192c3ef6ecdc2f9850e1718f))
+
 ## [1.9.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.8.0...v1.9.0) (2026-12-25)
 
 
