@@ -23,6 +23,7 @@ Helm Chart to deploy Logto as Auth System
 | adminIngress.hosts[0].paths[0].pathType | string | `"ImplementationSpecific"` |  |
 | adminIngress.tls | list | `[]` |  |
 | affinity | object | `{}` |  |
+| app.accountLinkSecret | string | `""` |  |
 | app.adminEndpoint | string | `""` |  |
 | app.databasePoolSize | string | `nil` | Size of each Postgres pool of one pod (env DATABASE_POOL_SIZE). Empty = Logto's default (20 per pool). |
 | app.endpoint | string | `""` |  |
