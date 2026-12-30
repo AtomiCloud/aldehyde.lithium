@@ -69,7 +69,17 @@ spec:
           {{- /* AtomiCloud Logto fork settings. Pod env, not the ConfigMap, so a change rolls the pod. */}}
           {{- $testAccount := .Values.app.testAccount | default dict }}
           {{- $hasTestAccount := and $testAccount.email $testAccount.domain }}
-          {{- if or $hasTestAccount .Values.app.databasePoolSize .Values.app.experienceBrand .Values.app.experienceLoaders .Values.app.experienceApps }}
+          {{- /* Connecting an account: all values or none. The service itself refuses to start with half of them. */}}
+          {{- $accountLink := .Values.app.accountLink | default dict }}
+          {{- $accountLinkSet := list }}
+          {{- $accountLinkMissing := list }}
+          {{- range $k := list "only" "returnUrl" "applicationIdSecret" "applicationIdSecretKey" }}
+          {{- if get $accountLink $k }}{{ $accountLinkSet = append $accountLinkSet $k }}{{ else }}{{ $accountLinkMissing = append $accountLinkMissing $k }}{{ end }}
+          {{- end }}
+          {{- if and $accountLinkSet $accountLinkMissing }}
+          {{- fail (printf "app.accountLink needs all of its values or none: %s missing" (join ", " $accountLinkMissing)) }}
+          {{- end }}
+          {{- if or $hasTestAccount $accountLinkSet .Values.app.databasePoolSize .Values.app.experienceBrand .Values.app.experienceLoaders .Values.app.experienceApps }}
           env:
             {{- /* Fixed-code test account (sign-in code 123456 for ONE flagged user). Only when both are set. */}}
             {{- if $hasTestAccount }}
@@ -96,6 +106,17 @@ spec:
             {{- with .Values.app.experienceApps }}
             - name: ATOMI_EXPERIENCE_APPS
               value: {{ . | toJson | quote }}
+            {{- end }}
+            {{- if $accountLinkSet }}
+            - name: ACCOUNT_LINK_ONLY
+              value: {{ $accountLink.only | quote }}
+            - name: ACCOUNT_LINK_RETURN_URL
+              value: {{ $accountLink.returnUrl | quote }}
+            - name: ACCOUNT_LINK_APPLICATION_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $accountLink.applicationIdSecret | quote }}
+                  key: {{ $accountLink.applicationIdSecretKey | quote }}
             {{- end }}
           {{- end }}
           envFrom:
