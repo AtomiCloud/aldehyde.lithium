@@ -180,16 +180,12 @@ app:
     email: ""
     domain: ""
   # The account pages for ONE act only, connecting one social account (AtomiCloud Logto fork,
-  # fork/README.md, ACCOUNT_LINK_*). All four or none. `only`: "google". `returnUrl`: https, where the
-  # page goes at the end. `applicationIdSecret` + `applicationIdSecretKey`: an existing Secret of this
-  # namespace and its key with the ID of the one application that may send a user there (Logto makes the
-  # ID, so it is not known before). The account center itself is a setting inside Logto, not here.
-  # Empty = off (the default).
-  accountLink:
-    only: ""
-    returnUrl: ""
-    applicationIdSecret: ""
-    applicationIdSecretKey: ""
+  # fork/README.md). The name of an existing Secret of this namespace with the three keys
+  # ACCOUNT_LINK_ONLY, ACCOUNT_LINK_RETURN_URL and ACCOUNT_LINK_APPLICATION_ID. A Secret and not plain
+  # values, because Logto makes the ID of the application: whoever writes the Secret leaves
+  # ACCOUNT_LINK_ONLY empty (= off) until there is one. A missing key stops a new pod from starting.
+  # The account center itself is a setting inside Logto, not here. Empty = off (the default).
+  accountLinkSecret: ""
   # Which product's loader and busy buttons the sign-in and account pages use (AtomiCloud Logto
   # fork, fork/README.md): "snatcherseal" or "lazytax". Empty = plain upstream Logto (the default).
   experienceBrand: ""
