@@ -1,3 +1,10 @@
+## [1.10.1](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.10.0...v1.10.1) (2026-12-31)
+
+
+### 🐛 Bug Fixes 🐛
+
+* **chart:** load the account link receiver from its Secret ([#16](https://github.com/AtomiCloud/aldehyde.lithium/issues/16)) ([c244fc7](https://github.com/AtomiCloud/aldehyde.lithium/commit/c244fc7ccfd49d228973277e11aa269655155295))
+
 ## [1.10.0](https://github.com/AtomiCloud/aldehyde.lithium/compare/v1.9.0...v1.10.0) (2026-12-30)
 
 
