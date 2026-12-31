@@ -97,10 +97,10 @@ spec:
             - name: ATOMI_EXPERIENCE_APPS
               value: {{ . | toJson | quote }}
             {{- end }}
-            {{- /* Connecting an account: all three from one Secret, so they come and go together. Only when it is named. */}}
+            {{- /* Connecting an account: all four from one Secret, so they come and go together. Only when it is named. */}}
             {{- with .Values.app.accountLinkSecret }}
             {{- $secret := . }}
-            {{- range $name := list "ACCOUNT_LINK_ONLY" "ACCOUNT_LINK_RETURN_URL" "ACCOUNT_LINK_APPLICATION_ID" }}
+            {{- range $name := list "ACCOUNT_LINK_ONLY" "ACCOUNT_LINK_RETURN_URL" "ACCOUNT_LINK_APPLICATION_ID" "ACCOUNT_LINK_RECEIVER_ID" }}
             - name: {{ $name }}
               valueFrom:
                 secretKeyRef:
